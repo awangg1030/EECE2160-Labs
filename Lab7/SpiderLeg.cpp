@@ -41,8 +41,9 @@ void SpiderLeg::Reset(void) {
     }
 }
 
-/**
- * Move the specified joint to the specified angle
+/* Function moves one joint of the leg to the given angle.
+ * JointID is the joint to move (Hip, Knee, or Ankle).
+ * fAngle is the angle to move to, from -90 to 90 degrees.
  */
 void SpiderLeg::MoveJoint(JOINT_ID JointID, float fAngle){
 
@@ -53,8 +54,8 @@ void SpiderLeg::MoveJoint(JOINT_ID JointID, float fAngle){
     }
 }
 
-/**
- *  Check if all the joints on the Leg are ready
+/* Function checks if all three joints of the leg are ready.
+ * Returns true only when every motor has finished moving, false otherwise.
  */
 bool SpiderLeg::IsReady(void){
 
@@ -70,8 +71,9 @@ bool SpiderLeg::IsReady(void){
     return true;
 }
 
-/**
- *  Get the angle for the specified joint
+/* Function returns the current angle of one joint.
+ * JointID is the joint to check (Hip, Knee, or Ankle).
+ * Returns the joint's angle, or 0.0 if the joint ID is invalid.
  */
 float SpiderLeg::GetfAngle(JOINT_ID JointID)
 {
@@ -84,8 +86,9 @@ float SpiderLeg::GetfAngle(JOINT_ID JointID)
     return 0.0;
 }
 
-/**
- *  Set the speed for the specified joint
+/* Function sets the speed of one joint.
+ * JointID is the joint to change (Hip, Knee, or Ankle).
+ * Speed is a number from 0 (slowest) to 100 (fastest).
  */
 void SpiderLeg::SetSpeed(JOINT_ID JointID, int Speed)
 {
@@ -96,8 +99,9 @@ void SpiderLeg::SetSpeed(JOINT_ID JointID, int Speed)
     }
 }
 
-/**
- *  Return the speed for the specified joint
+/* Function returns the speed of one joint.
+ * JointID is the joint to check (Hip, Knee, or Ankle).
+ * Returns the joint's delay in clock cycles, or 0 if the joint ID is invalid.
  */
 uint32_t SpiderLeg::GetSpeed(JOINT_ID JointID)
 {
