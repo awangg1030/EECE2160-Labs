@@ -128,6 +128,7 @@ void Motor::Move(float fAngle) {
     }
 
     // Check if motor is ready before moving
+    // If it is still moving, ignore this command
     if (!IsReady())
     {
         return;
@@ -136,12 +137,16 @@ void Motor::Move(float fAngle) {
     motor_angle = fAngle;
 
     // Reverse angle for right side motors
+    // The right legs (motors 0-8) are mounted as a mirror image of the left legs,
+    // so flipping the sign makes a positive angle move every leg the same way
     if (m_nMotorID < 9)
     {
         fAngle = -fAngle;
     }
 
     // Convert angle into PWM duty cycle
+    // Straight line from -90 degrees -> 25000 cycles (0.5 ms) to 90 degrees ->
+    // 125000 cycles (2.5 ms), so 0 degrees gives 75000 cycles (1.5 ms)
     int duty_cycle = PWM_MIN +
         (int)((fAngle - DEGREE_MIN) *
         (PWM_MAX - PWM_MIN) / (DEGREE_MAX - DEGREE_MIN));
