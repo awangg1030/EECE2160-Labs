@@ -1,6 +1,16 @@
-/**
- * @file   Main.cpp
- * @brief  Tests the Spider robot rc servo movements
+/*
+ * Anthony Wang
+ * Drew Bancroft
+ * December 1, 2026
+ * EECE 2160 Lab 07
+ * This program tests one RC servo on the Spider robot.
+ *
+ * The user picks a motor ID (0-17), then the push buttons move that
+ * servo in 15 degree steps:
+ *   KEY0: decrease angle by 15 degrees
+ *   KEY1: increase angle by 15 degrees
+ *   SW0:  exit the program
+ * The angle stays between -90 and 90 degrees.
  */
 
 #include <stdio.h>
@@ -36,11 +46,14 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
+	// Create the motor, the constructor sets it to 0 degrees at the slowest speed
     Motor *motor = new Motor(m_map, motorID);
 
-	// TO DO: Write code to test your program below....
-
+	// Test the motor with the push buttons
+    // angle tracks where the motor should be, starting at 0 degrees
     int angle = 0;
+
+	// Save the starting button states so a press can be found as a change
     int oldKey0 = pio->ReadButton(0);
     int oldKey1 = pio->ReadButton(1);
 
@@ -48,6 +61,7 @@ int main(int argc, char *argv[]){
     cout << "KEY1: Increase angle by 15 degrees" << endl;
     cout << "SW0: Exit program" << endl;
 
+	// Keep checking the buttons until SW0 is turned on
     while (pio->Read1Switch(0) == 0)
     {
         int key0 = pio->ReadButton(0);
@@ -77,13 +91,15 @@ int main(int argc, char *argv[]){
             }
         }
 
+		// Save the button states for the next check
         oldKey0 = key0;
         oldKey1 = key1;
 
         usleep(20000);
     }
 
-	// detele dynamic objects
+	// Delete dynamic objects
+	// Deleting the motor turns PWM signal off
 	delete motor;
 	delete pio;
 	delete m_map;
